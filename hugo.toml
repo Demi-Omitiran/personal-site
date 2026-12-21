@@ -1,0 +1,44 @@
+baseURL = "https://example.org/"   # the deploy workflow overrides this
+locale = "en-GB"
+disableKinds = ["taxonomy", "term"]
+title = "Demi Omitiran — Senior Backend Engineer"
+
+[params]
+  name = "Demi Omitiran"
+  initials = "DO"
+  domain = "demi-omitiran.dev"      # CHANGE: your new domain, shown in the header logo
+  role = "Senior Backend Engineer"
+  email = "demi.omitiran@gmail.com"
+  github = "https://github.com/Demi-Omitiran"
+  linkedin = "https://www.linkedin.com/in/demilade-omitiran/"
+  resume = "/resume.pdf"         # put the PDF at static/resume.pdf (a copy without your phone number)
+  # Where the contact form posts to: a Formspree-style endpoint,
+  # or your own small Go handler. Leave empty to show an email button instead.
+  formAction = ""
+
+[[menus.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+[[menus.main]]
+  name = "Experience"
+  url = "/experience/"
+  weight = 2
+[[menus.main]]
+  name = "Writing"
+  url = "/writing/"
+  weight = 3
+[[menus.main]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 4
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+
+[markup.highlight]
+  noClasses = false   # colours come from assets/css/syntax.css (light + dark)
+
+[caches.images]
+  dir = ":cacheDir/images"

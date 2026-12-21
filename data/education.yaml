@@ -1,0 +1,7 @@
+# Shown under the timeline on the Experience page.
+- degree: BSc Computer Science
+  school: University of Lagos
+  dates: ""            # optional, e.g. "2012 – 2016"
+  notes:
+    - First Class
+    - Best Graduating Student award

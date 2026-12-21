@@ -1,0 +1,80 @@
+{{ define "main" }}
+{{- $posts := .Pages.ByDate.Reverse }}
+{{- $tags := slice }}
+{{- range $posts }}{{ range .Params.tags }}{{ $tags = $tags | append . }}{{ end }}{{ end }}
+{{- $tags = $tags | uniq | sort }}
+<div class="container writing">
+  <section class="writing__head">
+    <div class="writing__intro">
+      <p class="eyebrow">WRITING</p>
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+      <span class="bar" aria-hidden="true"></span>
+    </div>
+    {{ with .OutputFormats.Get "rss" }}
+    <a class="btn-outline btn-small" href="{{ .RelPermalink }}">{{ partial "icon.html" (dict "name" "rss" "size" 15) }}RSS feed</a>
+    {{ end }}
+  </section>
+
+  {{ with $tags }}
+  <div class="filters" role="group" aria-label="Filter by topic">
+    <button type="button" class="filter" data-tag="all" aria-pressed="true">All</button>
+    {{ range . }}<button type="button" class="filter" data-tag="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+  </div>
+  {{ end }}
+
+  {{ with index $posts 0 }}
+  <a class="featured" href="{{ .RelPermalink }}" data-featured>
+    <div class="featured__text">
+      <span class="eyebrow small">LATEST</span>
+      <span class="featured__title">{{ .Title }}</span>
+      {{ with .Description }}<span class="featured__summary">{{ . }}</span>{{ end }}
+      {{ with .Params.tags }}<span class="tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</span>{{ end }}
+    </div>
+    <div class="featured__meta">
+      <span>{{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} min read</span>
+      <span class="accent">Read article →</span>
+    </div>
+  </a>
+  {{ end }}
+
+  <ol class="post-list" aria-label="All articles">
+    {{ range $i, $p := $posts }}
+    <li class="post-row" data-tags="{{ delimit ($p.Params.tags | default slice) " " }}"{{ if eq $i 0 }} data-latest{{ end }}>
+      <span class="post-row__date">{{ $p.Date.Format "2006-01-02" }}</span>
+      <a class="post-row__body" href="{{ $p.RelPermalink }}">
+        <span class="post-row__title">{{ $p.Title }}</span>
+        {{ with $p.Description }}<span class="post-row__summary">{{ . }}</span>{{ end }}
+        {{ with $p.Params.tags }}<span class="tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</span>{{ end }}
+      </a>
+      <span class="post-row__mins">{{ $p.ReadingTime }} min</span>
+    </li>
+    {{ end }}
+  </ol>
+  <p class="mono muted small" data-empty hidden>No articles on this topic yet.</p>
+</div>
+
+<script>
+  // Topic filter: shows only the rows whose tags include the chosen topic.
+  (function () {
+    var buttons = document.querySelectorAll('.filter');
+    var rows = document.querySelectorAll('.post-row');
+    var featured = document.querySelector('[data-featured]');
+    var empty = document.querySelector('[data-empty]');
+    function show(tag) {
+      var shown = 0;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === tag)); });
+      if (featured) featured.hidden = tag !== 'all';
+      rows.forEach(function (r) {
+        var tags = r.dataset.tags.split(' ');
+        var visible = tag === 'all' ? !r.hasAttribute('data-latest') : tags.indexOf(tag) !== -1;
+        r.hidden = !visible;
+        if (visible) shown++;
+      });
+      if (empty) empty.hidden = shown > 0 || tag === 'all';
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tag); }); });
+    show('all');
+  })();
+</script>
+{{ end }}

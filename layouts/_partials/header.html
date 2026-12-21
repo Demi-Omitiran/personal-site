@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="{{ "/" | relURL }}"><span class="accent">&lt;/&gt;</span> {{ site.Params.domain }}</a>
+    <nav class="nav" aria-label="Main">
+      {{- $current := . }}
+      {{- $hasPosts := where site.RegularPages "Section" "writing" }}
+      {{- range $i, $m := site.Menus.main }}
+        {{- if and (eq $m.URL "/writing/") (not $hasPosts) }}{{ continue }}{{ end }}
+        {{- $active := or (eq $current.RelPermalink $m.URL) (and (ne $m.URL "/") (not (strings.Contains $m.URL "#")) (strings.HasPrefix $current.RelPermalink $m.URL)) }}
+        <a href="{{ $m.URL | relURL }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>
+          {{ $m.Name }}
+        </a>
+      {{- end }}
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Match device theme" title="Match device theme">{{ partial "icon.html" (dict "name" "monitor" "size" 18) }}</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light theme" title="Light theme">{{ partial "icon.html" (dict "name" "sun" "size" 18) }}</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme">{{ partial "icon.html" (dict "name" "moon" "size" 18) }}</button>
+      </div>
+      <a class="btn-outline btn-small" href="{{ site.Params.resume | relURL }}">{{ partial "icon.html" (dict "name" "download" "size" 15) }}Résumé</a>
+    </div>
+  </div>
+</header>

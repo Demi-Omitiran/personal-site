@@ -1,0 +1,39 @@
+# colour: accent | cyan | green | amber | blue | purple
+# icon (card): code | server | database | flow
+# logo: a file in static/logos/ (SVG or PNG). If the file is missing, a dashed
+#       placeholder shows instead. The included logos come from Devicon
+#       (https://devicon.dev); each is a trademark of its owner.
+- name: Backend languages
+  colour: accent
+  icon: code
+  items:
+    - { name: Go, logo: go.svg }
+    - { name: TypeScript, logo: typescript.svg }
+    - { name: Node.js, logo: nodejs.svg }
+    - { name: Python, logo: python.svg }
+    - { name: Ruby on Rails, logo: rails.svg }
+
+- name: Cloud & infrastructure
+  colour: green
+  icon: server
+  items:
+    - { name: AWS, logo: aws.svg }
+    - { name: Azure, logo: azure.svg }
+    - { name: Docker, logo: docker.svg }
+    - { name: Heroku, logo: heroku.svg }
+
+- name: Data
+  colour: amber
+  icon: database
+  items:
+    - { name: PostgreSQL, logo: postgresql.svg }
+    - { name: MySQL, logo: mysql.svg }
+    - { name: Redis, logo: redis.svg }
+
+- name: CI/CD
+  colour: cyan
+  icon: flow
+  items:
+    - { name: GitHub Actions, logo: githubactions.svg }
+    - { name: GitLab CI, logo: gitlab.svg }
+    - { name: CircleCI, logo: circleci.svg }

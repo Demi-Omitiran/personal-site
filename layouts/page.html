@@ -1,0 +1,50 @@
+{{ define "main" }}
+<div class="container article-page">
+  <header class="article-head">
+    <a class="eyebrow" href="{{ "/writing/" | relURL }}">← WRITING</a>
+    <h1 class="article__title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="article__lead">{{ . }}</p>{{ end }}
+    <div class="article__meta">
+      <span>{{ .Date.Format "2 January 2006" }}</span><span aria-hidden="true">·</span>
+      <span>{{ .ReadingTime }} min read</span>
+      {{ with .Params.tags }}<span aria-hidden="true">·</span>{{ range . }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <article class="article-body">
+      {{ with .Params.tldr }}
+      <div class="tldr">
+        <span class="eyebrow small">TL;DR</span>
+        <p>{{ . | markdownify }}</p>
+      </div>
+      {{ end }}
+
+      <div class="prose">{{ .Content }}</div>
+
+      <div class="author">
+        <span class="author__avatar" aria-hidden="true">{{ site.Params.initials }}</span>
+        <div class="author__text">
+          <p class="author__name">Written by {{ site.Params.name }}</p>
+          <p class="muted">{{ site.Params.role }}</p>
+        </div>
+        <a class="btn-outline btn-tight" href="{{ "/contact/" | relURL }}">GET IN TOUCH →</a>
+      </div>
+
+      {{ if or .PrevInSection .NextInSection }}
+      <nav class="more" aria-label="More articles">
+        {{ with .PrevInSection }}<a class="more__link" href="{{ .RelPermalink }}"><span class="more__label">← OLDER</span><span class="more__title">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+        {{ with .NextInSection }}<a class="more__link more__link--next" href="{{ .RelPermalink }}"><span class="more__label">NEWER →</span><span class="more__title">{{ .Title }}</span></a>{{ end }}
+      </nav>
+      {{ end }}
+    </article>
+
+    {{ if and (ne .Params.toc false) (gt (len .TableOfContents) 40) }}
+    <aside class="toc" aria-label="On this page">
+      <p class="toc__label">ON THIS PAGE</p>
+      {{ .TableOfContents }}
+    </aside>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

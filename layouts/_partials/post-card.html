@@ -1,0 +1,5 @@
+<a class="card post-card" href="{{ .RelPermalink }}">
+  <span class="mono muted small">{{ .Date.Format "2006-01-02" }}</span>
+  <span class="post-card__title">{{ .Title }}</span>
+  {{ with .Description }}<span class="post-card__summary">{{ . }}</span>{{ end }}
+</a>

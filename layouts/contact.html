@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="container contact">
+  <section class="contact__main">
+    <p class="eyebrow">CONTACT</p>
+    <h1 class="page-title">Let's connect</h1>
+    <span class="bar" aria-hidden="true"></span>
+    <div class="lead">{{ .Content }}</div>
+
+    {{ with site.Params.formAction }}
+    <form class="form" action="{{ . }}" method="post">
+      <div class="form__row">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <label>Subject<input type="text" name="subject"></label>
+      <label>Message<textarea name="message" rows="6" required></textarea></label>
+      <button class="btn-solid" type="submit">SEND MESSAGE</button>
+    </form>
+    {{ else }}
+    <a class="btn-solid" href="mailto:{{ site.Params.email }}">EMAIL ME</a>
+    {{ end }}
+  </section>
+
+  <aside class="contact__side">
+    <p class="divider"><span>or find me here</span></p>
+    <div class="socials socials--stack">
+      <a href="mailto:{{ site.Params.email }}">{{ partial "icon.html" (dict "name" "mail" "size" 26) }}<span>Email<small>{{ site.Params.email }}</small></span></a>
+      <a href="{{ site.Params.github }}">{{ partial "icon.html" (dict "name" "github" "size" 26) }}<span>GitHub<small>{{ replace site.Params.github "https://" "" }}</small></span></a>
+      <a href="{{ site.Params.linkedin }}">{{ partial "icon.html" (dict "name" "linkedin" "size" 26) }}<span>LinkedIn<small>{{ strings.TrimSuffix "/" (replace (replace site.Params.linkedin "https://" "") "www." "") }}</small></span></a>
+      {{ if where site.RegularPages "Section" "writing" }}
+      <a href="{{ "/writing/" | relURL }}">{{ partial "icon.html" (dict "name" "doc" "size" 26) }}<span>Writing<small>{{ site.Params.domain }}/writing</small></span></a>
+      {{ end }}
+    </div>
+  </aside>
+</div>
+{{ end }}

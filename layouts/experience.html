@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="container">
+  <section class="experience">
+    <div class="experience__timeline">
+      <p class="eyebrow">SKILLS &amp; EXPERIENCE</p>
+      <h1 class="page-title">{{ upper site.Params.role }}</h1>
+      <p class="lead">{{ .Params.intro }}</p>
+      <span class="bar" aria-hidden="true"></span>
+
+      <ol class="timeline">
+        {{ range $i, $r := hugo.Data.experience }}
+        <li class="role{{ if eq $i 0 }} role--current{{ end }}">
+          <span class="role__dot" aria-hidden="true"></span>
+          <span class="role__dates">{{ $r.dates }}</span>
+          <div class="role__body">
+            <h2 class="role__title">{{ $r.title }} <span class="role__company">@ {{ $r.company }}</span></h2>
+            <ul class="role__points">
+              {{ range $r.points }}<li>{{ . }}</li>{{ end }}
+            </ul>
+          </div>
+        </li>
+        {{ end }}
+      </ol>
+
+      {{ with hugo.Data.education }}
+      <p class="eyebrow eyebrow--rule education__head"><span>EDUCATION</span><span class="rule" aria-hidden="true"></span></p>
+      {{ range . }}
+      <div class="education">
+        <h2 class="role__title">{{ .degree }} <span class="accent">@ {{ .school }}</span></h2>
+        {{ with .dates }}<span class="education__dates mono small">{{ . }}</span>{{ end }}
+        {{ with .notes }}<p class="education__notes">{{ delimit . " · " }}</p>{{ end }}
+      </div>
+      {{ end }}
+      {{ end }}
+    </div>
+
+    <div class="experience__skills" id="skills">
+      <p class="eyebrow eyebrow--rule"><span>&lt;&gt; SKILL MATRIX</span><span class="rule" aria-hidden="true"></span></p>
+      {{ range hugo.Data.skills }}
+      <div class="skill-card skill-card--{{ .colour }}">
+        <div class="skill-card__icon">{{ partial "icon.html" (dict "name" .icon "size" 40) }}</div>
+        <div class="skill-card__body">
+          <h2 class="skill-card__title">{{ upper .name }}</h2>
+          <ul class="skill-card__items">
+            {{ range .items }}
+            <li>
+              {{ if .logo }}
+                {{ if fileExists (printf "static/logos/%s" .logo) }}
+                  <img src="{{ printf "logos/%s" .logo | relURL }}" alt="" width="24" height="24">
+                {{ else }}
+                  <span class="logo-slot" aria-hidden="true"></span>
+                {{ end }}
+              {{ else if .itemIcon }}
+                <span class="skill-card__item-icon">{{ partial "icon.html" (dict "name" .itemIcon "size" 22) }}</span>
+              {{ end }}
+              {{ .name }}
+            </li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}
