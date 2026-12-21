@@ -28,7 +28,7 @@
       <a href="{{ site.Params.github }}">{{ partial "icon.html" (dict "name" "github" "size" 26) }}<span>GitHub<small>{{ replace site.Params.github "https://" "" }}</small></span></a>
       <a href="{{ site.Params.linkedin }}">{{ partial "icon.html" (dict "name" "linkedin" "size" 26) }}<span>LinkedIn<small>{{ strings.TrimSuffix "/" (replace (replace site.Params.linkedin "https://" "") "www." "") }}</small></span></a>
       {{ if where site.RegularPages "Section" "writing" }}
-      <a href="{{ "/writing/" | relURL }}">{{ partial "icon.html" (dict "name" "doc" "size" 26) }}<span>Writing<small>{{ site.Params.domain }}/writing</small></span></a>
+      <a href="{{ "writing/" | relURL }}">{{ partial "icon.html" (dict "name" "doc" "size" 26) }}<span>Writing<small>{{ site.Params.domain }}/writing</small></span></a>
       {{ end }}
     </div>
   </aside>

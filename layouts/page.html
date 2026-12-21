@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="container article-page">
   <header class="article-head">
-    <a class="eyebrow" href="{{ "/writing/" | relURL }}">← WRITING</a>
+    <a class="eyebrow" href="{{ "writing/" | relURL }}">← WRITING</a>
     <h1 class="article__title">{{ .Title }}</h1>
     {{ with .Description }}<p class="article__lead">{{ . }}</p>{{ end }}
     <div class="article__meta">
@@ -28,7 +28,7 @@
           <p class="author__name">Written by {{ site.Params.name }}</p>
           <p class="muted">{{ site.Params.role }}</p>
         </div>
-        <a class="btn-outline btn-tight" href="{{ "/contact/" | relURL }}">GET IN TOUCH →</a>
+        <a class="btn-outline btn-tight" href="{{ "contact/" | relURL }}">GET IN TOUCH →</a>
       </div>
 
       {{ if or .PrevInSection .NextInSection }}

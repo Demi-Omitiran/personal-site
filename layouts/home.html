@@ -6,7 +6,7 @@
       <span class="bar" aria-hidden="true"></span>
       <p class="mono accent tagline">{{ .Params.tagline }}</p>
       <div class="lead">{{ .Content }}</div>
-      <a class="btn-outline" href="{{ "/experience/" | relURL }}">VIEW MY EXPERIENCE <span aria-hidden="true">→</span></a>
+      <a class="btn-outline" href="{{ "experience/" | relURL }}">VIEW MY EXPERIENCE <span aria-hidden="true">→</span></a>
     </div>
     <aside class="glance" aria-label="At a glance">
       <p class="eyebrow">AT A GLANCE</p>
@@ -16,7 +16,7 @@
         {{ end }}
       </dl>
       <div class="glance__actions">
-        <a class="btn-solid" href="{{ "/contact/" | relURL }}">GET IN TOUCH</a>
+        <a class="btn-solid" href="{{ "contact/" | relURL }}">GET IN TOUCH</a>
         <a class="btn-outline btn-block" href="{{ site.Params.resume | relURL }}">{{ partial "icon.html" (dict "name" "download" "size" 16) }}DOWNLOAD RÉSUMÉ</a>
       </div>
     </aside>
@@ -42,7 +42,7 @@
 <div class="container section">
   <div class="section__head">
     <p class="eyebrow">LATEST WRITING</p>
-    <a class="mono small" href="{{ "/writing/" | relURL }}">All articles →</a>
+    <a class="mono small" href="{{ "writing/" | relURL }}">All articles →</a>
   </div>
   <div class="card-grid">
     {{ range first 3 . }}{{ partial "post-card.html" . }}{{ end }}

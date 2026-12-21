@@ -11,7 +11,7 @@ title = "Demi Omitiran — Senior Backend Engineer"
   email = "demi.omitiran@gmail.com"
   github = "https://github.com/Demi-Omitiran"
   linkedin = "https://www.linkedin.com/in/demilade-omitiran/"
-  resume = "/resume.pdf"         # put the PDF at static/resume.pdf (a copy without your phone number)
+  resume = "resume.pdf"            # put the PDF at static/resume.pdf (a copy without your phone number)
   # Where the contact form posts to: a Formspree-style endpoint,
   # or your own small Go handler. Leave empty to show an email button instead.
   formAction = ""

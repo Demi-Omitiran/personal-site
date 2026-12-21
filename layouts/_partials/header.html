@@ -1,11 +1,11 @@
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="logo" href="{{ "/" | relURL }}"><span class="accent">&lt;/&gt;</span> {{ site.Params.domain }}</a>
+    <a class="logo" href="{{ "" | relURL }}"><span class="accent">&lt;/&gt;</span> {{ site.Params.domain }}</a>
     <nav class="nav" aria-label="Main">
       {{- $current := . }}
       {{- $hasPosts := where site.RegularPages "Section" "writing" }}
       {{- range $i, $m := site.Menus.main }}
-        {{- if and (eq $m.URL "/writing/") (not $hasPosts) }}{{ continue }}{{ end }}
+        {{- if and (strings.HasSuffix $m.URL "/writing/") (not $hasPosts) }}{{ continue }}{{ end }}
         {{- $active := or (eq $current.RelPermalink $m.URL) (and (ne $m.URL "/") (not (strings.Contains $m.URL "#")) (strings.HasPrefix $current.RelPermalink $m.URL)) }}
         <a href="{{ $m.URL | relURL }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>
           {{ $m.Name }}
