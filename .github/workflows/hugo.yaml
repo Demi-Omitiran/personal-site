@@ -22,7 +22,10 @@ jobs:
     env:
       HUGO_VERSION: 0.172.1   # keep in step with `hugo version` on your machine
     steps:
-      - uses: actions/checkout@v4
+      # A plain clone instead of actions/checkout: this repo uses SHA-256
+      # object IDs, which actions/checkout can't fetch.
+      - name: Check out
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" .
       - name: Install Hugo
         run: |
           wget -q -O ${{ runner.temp }}/hugo.deb \
