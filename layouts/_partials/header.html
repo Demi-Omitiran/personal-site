@@ -3,9 +3,14 @@
     <a class="logo" href="{{ "" | relURL }}"><span class="accent">&lt;/&gt;</span> {{ site.Params.domain }}</a>
     <nav class="nav" aria-label="Main">
       {{- $current := . }}
-      {{- $hasPosts := where site.RegularPages "Section" "writing" }}
+      {{- /* Hide a section's menu item until it has a published page, so the live site never links to an empty list. */}}
+      {{- $sections := slice "writing" "work" }}
       {{- range $i, $m := site.Menus.main }}
-        {{- if and (strings.HasSuffix $m.URL "/writing/") (not $hasPosts) }}{{ continue }}{{ end }}
+        {{- $skip := false }}
+        {{- range $sections }}
+          {{- if and (strings.HasSuffix $m.URL (printf "/%s/" .)) (not (where site.RegularPages "Section" .)) }}{{ $skip = true }}{{ end }}
+        {{- end }}
+        {{- if $skip }}{{ continue }}{{ end }}
         {{- $active := or (eq $current.RelPermalink $m.URL) (and (ne $m.URL "/") (not (strings.Contains $m.URL "#")) (strings.HasPrefix $current.RelPermalink $m.URL)) }}
         <a href="{{ $m.URL | relURL }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>
           {{ $m.Name }}

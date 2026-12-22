@@ -1,4 +1,5 @@
 # Newest first. The first entry gets the "current" style.
+# Roles with `earlier: true` are listed compactly under the timeline.
 - dates: "Jul 2024 – Present"
   title: Senior Software Engineer
   company: BT Group
@@ -38,6 +39,7 @@
 - dates: "Mar 2018 – Jan 2019"
   title: Software Engineer
   company: Unilever via FieldInsight
+  earlier: true
   points:
     - Maintained the backend REST API for a supply-chain app
     - Built webhook notifications that improved delivery success by 80%
@@ -45,5 +47,6 @@
 - dates: "Apr 2016 – Dec 2016"
   title: Software Developer Intern
   company: MTN via High-Tech Synergy
+  earlier: true
   points:
     - Built retail and delivery modules for a supply-chain tool, cutting data-entry errors by 30%

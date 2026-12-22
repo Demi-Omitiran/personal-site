@@ -37,6 +37,26 @@
   </div>
 </section>
 
+{{ $work := (where site.RegularPages "Section" "work").ByWeight }}
+{{ with $work }}
+<div class="container section">
+  <div class="section__head">
+    <p class="eyebrow">SELECTED WORK</p>
+    <a class="mono small" href="{{ "work/" | relURL }}">All case studies →</a>
+  </div>
+  <div class="card-grid">
+    {{ range . }}
+    <a class="card post-card work-mini" href="{{ .RelPermalink }}">
+      {{ with .Params.company }}<span class="work-card__company">{{ . }}</span>{{ end }}
+      <span class="post-card__title">{{ .Title }}</span>
+      {{ partial "metric.html" (dict "page" . "class" "metric--compact") }}
+      <span class="work-card__more">Read case study →</span>
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
 {{ $posts := where site.RegularPages "Section" "writing" }}
 {{ with $posts }}
 <div class="container section">

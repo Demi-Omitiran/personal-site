@@ -1,0 +1,8 @@
+{{- /* Big headline number with its label. Pass the page; add "class" for a variant. */ -}}
+{{- $p := .page }}
+{{- with $p.Params.metric }}
+<div class="metric{{ with $.class }} {{ . }}{{ end }}">
+  <span class="metric__value">{{ . }}</span>
+  {{ with $p.Params.metricLabel }}<span class="metric__label">{{ . }}</span>{{ end }}
+</div>
+{{- end }}

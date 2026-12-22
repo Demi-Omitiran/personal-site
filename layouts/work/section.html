@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="container list-page">
+  <section class="writing__head">
+    <div class="writing__intro">
+      <p class="eyebrow">SELECTED WORK</p>
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+      <span class="bar" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <div class="work-list">
+    {{ range .Pages.ByWeight }}
+    <article class="card work-card">
+      {{ with .Params.company }}<p class="work-card__company">{{ . }}</p>{{ end }}
+      <h2 class="work-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ partial "metric.html" (dict "page" .) }}
+      {{ with .Params.context }}<p class="work-card__context">{{ . }}</p>{{ end }}
+      {{ with .Params.did }}<ul class="work-did">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{ with .Params.tech }}<span class="tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</span>{{ end }}
+      <a class="work-card__more" href="{{ .RelPermalink }}" aria-label="Read case study: {{ .Title }}">Read case study →</a>
+    </article>
+    {{ else }}
+    <p class="mono muted small">No case studies yet.</p>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

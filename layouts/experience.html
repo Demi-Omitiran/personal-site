@@ -7,8 +7,12 @@
       <p class="lead">{{ .Params.intro }}</p>
       <span class="bar" aria-hidden="true"></span>
 
+      {{- $main := slice }}{{ $earlier := slice }}
+      {{- range hugo.Data.experience }}
+        {{- if .earlier }}{{ $earlier = $earlier | append . }}{{ else }}{{ $main = $main | append . }}{{ end }}
+      {{- end }}
       <ol class="timeline">
-        {{ range $i, $r := hugo.Data.experience }}
+        {{ range $i, $r := $main }}
         <li class="role{{ if eq $i 0 }} role--current{{ end }}">
           <span class="role__dot" aria-hidden="true"></span>
           <span class="role__dates">{{ $r.dates }}</span>
@@ -21,6 +25,18 @@
         </li>
         {{ end }}
       </ol>
+
+      {{ with $earlier }}
+      <p class="eyebrow eyebrow--rule earlier__head"><span>EARLIER</span><span class="rule" aria-hidden="true"></span></p>
+      <ul class="earlier">
+        {{ range . }}
+        <li class="earlier__row">
+          <p class="earlier__line"><span class="earlier__dates">{{ .dates }}</span><span class="earlier__sep" aria-hidden="true">·</span><span class="earlier__role">{{ .title }} <span class="earlier__company">@ {{ .company }}</span></span></p>
+          {{ with .points }}<p class="earlier__point">{{ index . 0 }}</p>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
 
       {{ with hugo.Data.education }}
       <p class="eyebrow eyebrow--rule education__head"><span>EDUCATION</span><span class="rule" aria-hidden="true"></span></p>
