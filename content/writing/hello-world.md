@@ -1,6 +1,6 @@
 ---
 title: "Hello World"
-date: 2026-12-18
+date: 2026-12-01
 description: "A sample article to preview the layout: headings, code, lists, quotes and tables. Lorem ipsum dolor sit amet."
 tldr: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. This box only shows when an article sets `tldr` in its front matter."
 tags: [go, notes]
